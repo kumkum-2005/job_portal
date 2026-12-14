@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Browse Jobs — PlacementHub{% endblock %}
+{% block content %}
+
+<h2 class="section-title">Open Positions</h2>
+
+<form method="GET" class="search-bar">
+  <input type="text" name="q" placeholder="Search by title, company, or location..." value="{{ search }}">
+  <button type="submit" class="btn">Search</button>
+</form>
+
+<div class="card-grid">
+  {% for job in jobs %}
+    <a href="{{ url_for('job_detail', job_id=job.id) }}" class="job-card">
+      <h3>{{ job.title }}</h3>
+      <p class="company">{{ job.company_name }}</p>
+      <div class="job-meta">
+        <span>📍 {{ job.location }}</span>
+        <span>💼 {{ job.job_type }}</span>
+        {% if job.package_lpa %}<span>💰 {{ job.package_lpa }} LPA</span>{% endif %}
+      </div>
+      <p class="eligibility">Min CGPA: {{ job.min_cgpa }}</p>
+      {% if job.deadline %}<p class="deadline">Apply by {{ job.deadline }}</p>{% endif %}
+    </a>
+  {% else %}
+    <p>No jobs match your search.</p>
+  {% endfor %}
+</div>
+
+{% endblock %}

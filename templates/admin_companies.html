@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Companies — PlacementHub{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h2 class="section-title">Companies</h2>
+  <a href="{{ url_for('admin_company_new') }}" class="btn">+ Add Company</a>
+</div>
+
+<table class="data-table">
+  <thead>
+    <tr><th>Name</th><th>Website</th><th>Jobs Posted</th></tr>
+  </thead>
+  <tbody>
+    {% for c in companies %}
+    <tr>
+      <td>{{ c.name }}</td>
+      <td>{% if c.website %}<a href="{{ c.website }}" target="_blank" rel="noopener">{{ c.website }}</a>{% else %}—{% endif %}</td>
+      <td>{{ c.job_count }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3">No companies added yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

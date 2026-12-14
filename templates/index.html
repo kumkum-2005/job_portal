@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}PlacementHub — Home{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <h1>Launch Your Career Through Campus Placements</h1>
+  <p>Browse openings from verified recruiters, track your applications, and manage the entire placement drive in one place.</p>
+  {% if not current_user.id %}
+    <div class="hero-actions">
+      <a href="{{ url_for('register') }}" class="btn">Get Started</a>
+      <a href="{{ url_for('jobs_list') }}" class="btn btn-outline">Browse Jobs</a>
+    </div>
+  {% endif %}
+</section>
+
+<section class="stats-grid">
+  <div class="stat-card"><strong>{{ stats.jobs }}</strong><span>Open Positions</span></div>
+  <div class="stat-card"><strong>{{ stats.companies }}</strong><span>Companies</span></div>
+  <div class="stat-card"><strong>{{ stats.students }}</strong><span>Registered Students</span></div>
+  <div class="stat-card"><strong>{{ stats.placed }}</strong><span>Students Placed</span></div>
+</section>
+
+<section>
+  <h2 class="section-title">Latest Openings</h2>
+  <div class="card-grid">
+    {% for job in jobs %}
+      <a href="{{ url_for('job_detail', job_id=job.id) }}" class="job-card">
+        <h3>{{ job.title }}</h3>
+        <p class="company">{{ job.company_name }}</p>
+        <div class="job-meta">
+          <span>📍 {{ job.location }}</span>
+          <span>💼 {{ job.job_type }}</span>
+          {% if job.package_lpa %}<span>💰 {{ job.package_lpa }} LPA</span>{% endif %}
+        </div>
+        {% if job.deadline %}<p class="deadline">Apply by {{ job.deadline }}</p>{% endif %}
+      </a>
+    {% else %}
+      <p>No open positions right now. Check back soon.</p>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}

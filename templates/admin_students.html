@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Students — PlacementHub{% endblock %}
+{% block content %}
+
+<h2 class="section-title">Registered Students</h2>
+
+<table class="data-table">
+  <thead>
+    <tr><th>Name</th><th>Email</th><th>Roll No.</th><th>Branch</th><th>CGPA</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    {% for s in students %}
+    <tr>
+      <td>{{ s.name }}</td>
+      <td>{{ s.email }}</td>
+      <td>{{ s.roll_no }}</td>
+      <td>{{ s.branch }}</td>
+      <td>{{ s.cgpa }}</td>
+      <td>{{ "Placed ✅" if s.is_placed else "Not Placed" }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">No students registered yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

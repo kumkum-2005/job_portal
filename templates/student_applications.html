@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}My Applications — PlacementHub{% endblock %}
+{% block content %}
+
+<h2 class="section-title">My Applications</h2>
+
+<table class="data-table">
+  <thead>
+    <tr><th>Job Title</th><th>Company</th><th>Status</th><th>Applied On</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for a in applications %}
+    <tr>
+      <td>{{ a.title }}</td>
+      <td>{{ a.company_name }}</td>
+      <td><span class="status-pill status-app-{{ a.status|lower }}">{{ a.status }}</span></td>
+      <td>{{ a.applied_at.strftime('%d %b %Y') }}</td>
+      <td><a href="{{ url_for('job_detail', job_id=a.job_id) }}">View Job</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No applications yet. <a href="{{ url_for('jobs_list') }}">Browse jobs</a></td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

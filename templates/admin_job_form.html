@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit Job' if job else 'Post New Job' }} — PlacementHub{% endblock %}
+{% block content %}
+
+<div class="form-card form-card-wide">
+  <h2>{{ 'Edit Job' if job else 'Post New Job' }}</h2>
+  <form method="POST">
+    <div class="form-row">
+      <div>
+        <label>Job Title</label>
+        <input type="text" name="title" value="{{ job.title if job else '' }}" required>
+      </div>
+      <div>
+        <label>Company</label>
+        <select name="company_id" required>
+          {% for c in companies %}
+            <option value="{{ c.id }}" {% if job and job.company_id == c.id %}selected{% endif %}>{{ c.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <label>Description</label>
+    <textarea name="description" rows="3" required>{{ job.description if job else '' }}</textarea>
+
+    <label>Eligibility Criteria</label>
+    <textarea name="eligibility_criteria" rows="2">{{ job.eligibility_criteria if job else '' }}</textarea>
+
+    <div class="form-row">
+      <div>
+        <label>Minimum CGPA</label>
+        <input type="number" step="0.01" min="0" max="10" name="min_cgpa" value="{{ job.min_cgpa if job else 0 }}">
+      </div>
+      <div>
+        <label>Package (LPA)</label>
+        <input type="number" step="0.01" name="package_lpa" value="{{ job.package_lpa if job else '' }}">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div>
+        <label>Location</label>
+        <input type="text" name="location" value="{{ job.location if job else '' }}">
+      </div>
+      <div>
+        <label>Job Type</label>
+        <select name="job_type">
+          {% for t in ['Full-Time', 'Internship', 'Internship+PPO'] %}
+            <option value="{{ t }}" {% if job and job.job_type == t %}selected{% endif %}>{{ t }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div>
+        <label>Application Deadline</label>
+        <input type="date" name="deadline" value="{{ job.deadline if job else '' }}">
+      </div>
+      {% if job %}
+      <div>
+        <label>Status</label>
+        <select name="status">
+          <option value="open" {% if job.status == 'open' %}selected{% endif %}>Open</option>
+          <option value="closed" {% if job.status == 'closed' %}selected{% endif %}>Closed</option>
+        </select>
+      </div>
+      {% endif %}
+    </div>
+
+    <button type="submit" class="btn btn-full">{{ 'Save Changes' if job else 'Post Job' }}</button>
+  </form>
+</div>
+
+{% endblock %}

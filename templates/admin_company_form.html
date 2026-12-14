@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Add Company — PlacementHub{% endblock %}
+{% block content %}
+
+<div class="form-card form-card-wide">
+  <h2>Add Company</h2>
+  <form method="POST">
+    <label>Company Name</label>
+    <input type="text" name="name" required>
+
+    <label>Website</label>
+    <input type="url" name="website" placeholder="https://...">
+
+    <label>Description</label>
+    <textarea name="description" rows="3"></textarea>
+
+    <button type="submit" class="btn btn-full">Add Company</button>
+  </form>
+</div>
+
+{% endblock %}

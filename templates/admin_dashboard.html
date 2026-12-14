@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — PlacementHub{% endblock %}
+{% block content %}
+
+<h2 class="section-title">Placement Officer Dashboard</h2>
+
+<div class="stats-grid">
+  <div class="stat-card"><strong>{{ stats.jobs }}</strong><span>Total Jobs</span></div>
+  <div class="stat-card"><strong>{{ stats.open_jobs }}</strong><span>Open Jobs</span></div>
+  <div class="stat-card"><strong>{{ stats.students }}</strong><span>Students</span></div>
+  <div class="stat-card"><strong>{{ stats.applications }}</strong><span>Applications</span></div>
+  <div class="stat-card"><strong>{{ stats.placed }}</strong><span>Placed</span></div>
+</div>
+
+<div class="quick-actions">
+  <a href="{{ url_for('admin_job_new') }}" class="btn">+ Post New Job</a>
+  <a href="{{ url_for('admin_company_new') }}" class="btn btn-outline">+ Add Company</a>
+</div>
+
+<h3 class="section-title">Recent Applications</h3>
+<table class="data-table">
+  <thead>
+    <tr><th>Student</th><th>Job</th><th>Status</th><th>Applied On</th></tr>
+  </thead>
+  <tbody>
+    {% for a in recent_apps %}
+    <tr>
+      <td>{{ a.student_name }}</td>
+      <td>{{ a.title }}</td>
+      <td><span class="status-pill status-app-{{ a.status|lower }}">{{ a.status }}</span></td>
+      <td>{{ a.applied_at.strftime('%d %b %Y') }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">No applications yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

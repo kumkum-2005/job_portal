@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Manage Jobs — PlacementHub{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h2 class="section-title">Manage Jobs</h2>
+  <a href="{{ url_for('admin_job_new') }}" class="btn">+ Post New Job</a>
+</div>
+
+<table class="data-table">
+  <thead>
+    <tr><th>Title</th><th>Company</th><th>Status</th><th>Applicants</th><th>Deadline</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    {% for job in jobs %}
+    <tr>
+      <td>{{ job.title }}</td>
+      <td>{{ job.company_name }}</td>
+      <td><span class="status-pill status-{{ job.status }}">{{ job.status }}</span></td>
+      <td><a href="{{ url_for('admin_job_applicants', job_id=job.id) }}">{{ job.applicant_count }} applicants</a></td>
+      <td>{{ job.deadline }}</td>
+      <td class="actions">
+        <a href="{{ url_for('admin_job_edit', job_id=job.id) }}">Edit</a>
+        <form method="POST" action="{{ url_for('admin_job_delete', job_id=job.id) }}"
+              onsubmit="return confirm('Delete this job posting?');" style="display:inline;">
+          <button type="submit" class="link-danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">No jobs posted yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

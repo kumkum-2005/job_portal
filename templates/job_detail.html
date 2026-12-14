@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} — PlacementHub{% endblock %}
+{% block content %}
+
+<div class="detail-card">
+  <a href="{{ url_for('jobs_list') }}" class="back-link">&larr; Back to jobs</a>
+  <h1>{{ job.title }}</h1>
+  <h3 class="company">{{ job.company_name }} <span class="status-pill status-{{ job.status }}">{{ job.status }}</span></h3>
+
+  <div class="job-meta job-meta-lg">
+    <span>📍 {{ job.location }}</span>
+    <span>💼 {{ job.job_type }}</span>
+    {% if job.package_lpa %}<span>💰 {{ job.package_lpa }} LPA</span>{% endif %}
+    <span>🎯 Min CGPA: {{ job.min_cgpa }}</span>
+    {% if job.deadline %}<span>⏳ Apply by {{ job.deadline }}</span>{% endif %}
+  </div>
+
+  <h3>Job Description</h3>
+  <p>{{ job.description }}</p>
+
+  <h3>Eligibility Criteria</h3>
+  <p>{{ job.eligibility_criteria }}</p>
+
+  <h3>About the Company</h3>
+  <p>{{ job.company_desc }}</p>
+  {% if job.website %}<p><a href="{{ job.website }}" target="_blank" rel="noopener">{{ job.website }}</a></p>{% endif %}
+
+  {% if current_user.role == 'student' %}
+    {% if already_applied %}
+      <p class="applied-note">✅ You've already applied to this job.</p>
+    {% elif job.status == 'open' %}
+      <form method="POST" action="{{ url_for('apply_job', job_id=job.id) }}">
+        <button type="submit" class="btn">Apply Now</button>
+      </form>
+    {% else %}
+      <p class="applied-note">This position is closed.</p>
+    {% endif %}
+  {% elif not current_user.id %}
+    <p><a href="{{ url_for('login') }}">Login as a student</a> to apply for this job.</p>
+  {% endif %}
+</div>
+
+{% endblock %}

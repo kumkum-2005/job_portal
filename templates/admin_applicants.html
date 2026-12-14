@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Applicants — {{ job.title }}{% endblock %}
+{% block content %}
+
+<a href="{{ url_for('admin_jobs') }}" class="back-link">&larr; Back to jobs</a>
+<h2 class="section-title">Applicants for "{{ job.title }}"</h2>
+
+<table class="data-table">
+  <thead>
+    <tr><th>Name</th><th>Roll No.</th><th>Branch</th><th>CGPA</th><th>Resume</th><th>Status</th><th>Update</th></tr>
+  </thead>
+  <tbody>
+    {% for a in applicants %}
+    <tr>
+      <td>{{ a.name }}<br><small>{{ a.email }}</small></td>
+      <td>{{ a.roll_no }}</td>
+      <td>{{ a.branch }}</td>
+      <td>{{ a.cgpa }}</td>
+      <td>{% if a.resume_link %}<a href="{{ a.resume_link }}" target="_blank" rel="noopener">View</a>{% else %}—{% endif %}</td>
+      <td><span class="status-pill status-app-{{ a.status|lower }}">{{ a.status }}</span></td>
+      <td>
+        <form method="POST" action="{{ url_for('admin_update_status', application_id=a.application_id) }}" class="inline-form">
+          <select name="status" onchange="this.form.submit()">
+            {% for s in ['Applied','Shortlisted','Interview','Selected','Rejected'] %}
+              <option value="{{ s }}" {% if a.status == s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+          </select>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7">No applicants yet for this job.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}
